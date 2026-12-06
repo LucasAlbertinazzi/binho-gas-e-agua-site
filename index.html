@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#011269">
+  <meta name="description" content="Conheça os produtos de Binho Gás e Água e consulte a área de entrega e os canais de atendimento.">
+  <title>Binho Gás e Água | Comércio local</title>
+  <link rel="icon" type="image/jpeg" href="./assets/logo-binho.jpeg">
+  <link rel="stylesheet" href="./brand.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#inicio"><img src="./assets/logo-binho.jpeg" width="62" height="62" alt=""><span>Binho <small>Gás e Água</small></span></a>
+      <nav aria-label="Menu principal"><a href="#produtos">Produtos</a><a href="#entrega">Entrega</a><a href="#sobre">Sobre a loja</a><a href="#atendimento">Atendimento</a></nav>
+      <a class="button header-cta" href="#atendimento">Falar com a loja <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="conteudo">
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div class="hero-content">
+          <h1 id="hero-title">Gás e água<br>perto de você<span>.</span></h1>
+          <p>Conheça nossos produtos e veja se entregamos no seu bairro.</p>
+          <div class="actions"><a class="button button-yellow" href="#produtos">Ver produtos <span aria-hidden="true">→</span></a><a class="button button-outline" href="#entrega">Consultar entrega</a></div>
+        </div>
+        <figure class="hero-media"><img src="./assets/loja.webp" alt="Ilustração de um botijão de gás azul e um galão de água azul em frente a um comércio" width="1448" height="1086" fetchpriority="high"></figure>
+      </div>
+    </section>
+    <div class="wrap quick-nav" aria-label="Acesso rápido">
+      <a href="#produtos"><strong>Gás e água</strong><small>Confira o catálogo</small><span aria-hidden="true">→</span></a>
+      <a href="#entrega"><strong>Entrega local</strong><small>Consulte seu bairro</small><span aria-hidden="true">→</span></a>
+      <a href="#atendimento"><strong>Atendimento</strong><small>Prepare sua consulta</small><span aria-hidden="true">→</span></a>
+    </div>
+
+    <section class="section wrap" id="produtos" aria-labelledby="products-title">
+      <h2 id="products-title">Nossos produtos</h2>
+      <p class="intro">Gás de cozinha e água mineral para o dia a dia.</p>
+      <div class="catalog">
+        <article class="product">
+          <div class="product-image product-gas" aria-hidden="true"></div>
+          <div><h3>Gás de cozinha</h3><p>Conheça a opção de botijão doméstico para sua casa ou pequeno comércio.</p><a class="button button-small" data-product="gas" href="#atendimento">Consultar gás</a></div>
+        </article>
+        <article class="product">
+          <div class="product-image product-water" aria-hidden="true"></div>
+          <div><h3>Água mineral</h3><p>Consulte as opções de galão, disponibilidade e condições de entrega.</p><a class="button button-small" data-product="agua" href="#atendimento">Consultar água</a></div>
+        </article>
+      </div>
+      <p class="caption">Imagens ilustrativas. Confirme marcas, volumes e valores com a loja.</p>
+    </section>
+
+    <section class="section delivery" id="entrega" aria-labelledby="delivery-title">
+      <div class="wrap delivery-inner">
+        <div class="coverage">
+          <h2 id="delivery-title">Entrega na sua região</h2>
+          <p class="intro">Informe seu bairro para consultar a área de entrega.</p>
+          <form id="coverage-form">
+            <label for="delivery-area">Bairro</label>
+            <div class="form-row"><input id="delivery-area" name="neighborhood" placeholder="Digite o nome do bairro" required maxlength="80"><button class="button" type="submit">Consultar bairro</button></div>
+            <p class="notice" id="coverage-result" role="status" hidden></p>
+          </form>
+          <noscript><p>Ative o JavaScript para consultar a cobertura.</p></noscript>
+        </div>
+        <div class="location">
+          <h3>Onde estamos</h3>
+          <dl><dt>Endereço da loja</dt><dd id="shop-address">A confirmar</dd><dt>Horário de atendimento</dt><dd id="shop-hours">A confirmar</dd></dl>
+          <a href="#atendimento">Ir para atendimento <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="sobre" aria-labelledby="about-title">
+      <div class="about">
+        <div>
+          <h2 id="about-title">Sobre nós</h2>
+          <p class="intro">Atendemos famílias e pequenos negócios da região com gás de cozinha e água mineral. Confira nosso catálogo, consulte a área de entrega e veja como falar com a gente.</p>
+          <ul class="service-list">
+            <li><strong>Escolha do produto</strong><span>Consulte as opções e confirme o que está disponível para o seu pedido.</span></li>
+            <li><strong>Conferência da entrega</strong><span>Combine o endereço, o prazo e as condições ao falar com a loja.</span></li>
+            <li><strong>Marcas e fornecedores</strong><span id="partner-status">Os parceiros da loja serão apresentados após confirmação.</span><ul id="partners" hidden></ul></li>
+          </ul>
+        </div>
+        <figure class="brand-display"><img src="./assets/logo-binho.jpeg" width="1254" height="1254" alt="Logotipo Binho Gás e Água" loading="lazy"></figure>
+      </div>
+    </section>
+
+    <section class="section service" id="atendimento" aria-labelledby="service-title">
+      <div class="wrap service-inner">
+        <div>
+          <h2 id="service-title">Atendimento</h2>
+          <p class="intro">Prepare uma mensagem para consultar produtos, preços ou entrega.</p>
+          <p class="service-note" id="channel-status">O número oficial da loja está a confirmar. Você já pode preparar e copiar sua consulta.</p>
+        </div>
+        <div class="contact-panel">
+          <form id="contact-form">
+            <div class="contact-fields">
+              <label>Assunto<select id="contact-product" name="product"><option value="">Consulta geral</option><option value="gas">Gás de cozinha</option><option value="agua">Água mineral</option></select></label>
+              <label>Bairro <span class="optional">(opcional)</span><input id="contact-area" name="neighborhood" maxlength="80"></label>
+            </div>
+            <button class="button" type="submit">Preparar mensagem</button>
+          </form>
+          <div id="contact-output" class="contact-output" hidden>
+            <label for="prepared-message">Sua mensagem</label>
+            <textarea id="prepared-message" rows="4" readonly></textarea>
+            <div class="actions"><a class="button" id="send-whatsapp" target="_blank" rel="noopener noreferrer" hidden>Enviar pelo WhatsApp</a><button type="button" class="button button-outline" id="copy-message">Copiar mensagem</button></div>
+          </div>
+          <p class="notice" id="contact-result" role="status" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap faq" id="duvidas" aria-labelledby="faq-title">
+      <div><h2 id="faq-title">Perguntas frequentes</h2><p class="intro">Informações antes de falar com a loja.</p></div>
+      <div>
+        <details><summary>Como consulto a entrega?</summary><p>Use a <a href="#entrega">consulta de bairro</a>. Se a cobertura ainda não estiver informada, prepare uma mensagem para confirmar com a loja.</p></details>
+        <details><summary>Como sei o valor de um produto?</summary><p>Selecione o produto e pergunte à loja sobre preço, disponibilidade e condições de entrega.</p></details>
+        <details><summary>Posso fazer o pedido pelo site?</summary><p>O site ajuda a consultar os produtos e preparar o contato. A loja confirma a disponibilidade e as condições do pedido pelo canal oficial.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner"><a class="footer-brand" href="#inicio">Binho <span>Gás e Água</span></a><nav aria-label="Menu do rodapé"><a href="#produtos">Produtos</a><a href="#entrega">Entrega</a><a href="#atendimento">Atendimento</a></nav><small>Desenvolvido pela Nevuma Tech</small></div>
+  </footer>
+</body>
+</html>
