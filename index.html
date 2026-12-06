@@ -26,7 +26,7 @@
         <div class="hero-content">
           <h1 id="hero-title">Gás e água<br>perto de você<span>.</span></h1>
           <p>Conheça nossos produtos e veja se entregamos no seu bairro.</p>
-          <div class="actions"><a class="button button-yellow" href="#produtos">Ver produtos <span aria-hidden="true">→</span></a><a class="button button-outline" href="#entrega">Consultar entrega</a></div>
+          <div class="actions"><a class="button button-yellow" href="#produtos">Ver produtos <span aria-hidden="true">→</span></a><a class="button button-outline" href="#entrega">Consultar entrega</a><button class="button" data-open-order hidden>Fazer pedido</button></div>
         </div>
         <figure class="hero-media"><img src="./assets/loja.webp" alt="Ilustração de um botijão de gás azul e um galão de água azul em frente a um comércio" width="1448" height="1086" fetchpriority="high"></figure>
       </div>
@@ -40,16 +40,13 @@
     <section class="section wrap" id="produtos" aria-labelledby="products-title">
       <h2 id="products-title">Nossos produtos</h2>
       <p class="intro">Gás de cozinha e água mineral para o dia a dia.</p>
-      <div class="catalog">
-        <article class="product">
-          <div class="product-image product-gas" aria-hidden="true"></div>
-          <div><h3>Gás de cozinha</h3><p>Conheça a opção de botijão doméstico para sua casa ou pequeno comércio.</p><a class="button button-small" data-product="gas" href="#atendimento">Consultar gás</a></div>
-        </article>
-        <article class="product">
-          <div class="product-image product-water" aria-hidden="true"></div>
-          <div><h3>Água mineral</h3><p>Consulte as opções de galão, disponibilidade e condições de entrega.</p><a class="button button-small" data-product="agua" href="#atendimento">Consultar água</a></div>
-        </article>
+      <div class="actions commerce-actions">
+        <button class="button" data-open-order hidden>Fazer pedido sem cadastro</button>
+        <button class="button button-outline" id="open-loyalty" hidden>Fidelidade</button>
+        <button class="button button-outline" id="open-tracking" hidden>Acompanhar pedido</button>
       </div>
+      <div class="catalog" id="product-list"></div>
+      <noscript><p>Ative o JavaScript para consultar o catálogo completo.</p></noscript>
       <p class="caption">Imagens ilustrativas. Confirme marcas, volumes e valores com a loja.</p>
     </section>
 
@@ -98,7 +95,7 @@
         <div class="contact-panel">
           <form id="contact-form">
             <div class="contact-fields">
-              <label>Assunto<select id="contact-product" name="product"><option value="">Consulta geral</option><option value="gas">Gás de cozinha</option><option value="agua">Água mineral</option></select></label>
+              <label>Assunto<select id="contact-product" name="product"><option value="">Consulta geral</option></select></label>
               <label>Bairro <span class="optional">(opcional)</span><input id="contact-area" name="neighborhood" maxlength="80"></label>
             </div>
             <button class="button" type="submit">Preparar mensagem</button>
@@ -118,10 +115,15 @@
       <div>
         <details><summary>Como consulto a entrega?</summary><p>Use a <a href="#entrega">consulta de bairro</a>. Se a cobertura ainda não estiver informada, prepare uma mensagem para confirmar com a loja.</p></details>
         <details><summary>Como sei o valor de um produto?</summary><p>Selecione o produto e pergunte à loja sobre preço, disponibilidade e condições de entrega.</p></details>
-        <details><summary>Posso fazer o pedido pelo site?</summary><p>O site ajuda a consultar os produtos e preparar o contato. A loja confirma a disponibilidade e as condições do pedido pelo canal oficial.</p></details>
+        <details><summary>Posso fazer o pedido pelo site?</summary><p id="ordering-faq">O site ajuda a consultar os produtos e preparar o contato. A loja confirma a disponibilidade e as condições do pedido pelo canal oficial.</p></details>
       </div>
     </section>
   </main>
+  <dialog id="commerce" class="commerce-dialog" aria-labelledby="commerce-title">
+    <div class="commerce-heading"><h2 id="commerce-title"></h2><form method="dialog"><button id="close-commerce" class="button button-outline button-small">Fechar</button></form></div>
+    <p id="commerce-error" class="notice" role="status" hidden></p>
+    <div id="commerce-screen"></div>
+  </dialog>
   <footer class="footer">
     <div class="wrap footer-inner"><a class="footer-brand" href="#inicio">Binho <span>Gás e Água</span></a><nav aria-label="Menu do rodapé"><a href="#produtos">Produtos</a><a href="#entrega">Entrega</a><a href="#atendimento">Atendimento</a></nav><small>Desenvolvido pela Nevuma Tech</small></div>
   </footer>

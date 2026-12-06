@@ -1,4 +1,4 @@
-import { products } from "./config.mjs";
+import { catalog } from "./config.mjs";
 
 function normalize(value) {
   return value.trim().normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/\s+/g, " ");
@@ -12,10 +12,10 @@ export function checkCoverage(neighborhood, areas) {
 }
 
 export function prepareMessage({ product, neighborhood }) {
-  const item = Object.hasOwn(products, product) ? products[product] : "";
+  const item = catalog.find(({ id }) => id === product);
   const area = neighborhood?.trim().replace(/\s+/g, " ");
   const request = item
-    ? `Gostaria de consultar o preço e a disponibilidade de ${item.toLowerCase()}.`
+    ? `Gostaria de consultar o preço e a disponibilidade de ${item.name}.`
     : "Gostaria de consultar os produtos e as condições de entrega.";
   return ["Olá, Binho Gás e Água!", request, ...(area ? [`Meu bairro é ${area}.`] : [])].join("\n");
 }

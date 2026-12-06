@@ -50,6 +50,26 @@ section[id], :target { scroll-margin-top: 106px; }
 .quick-nav small { color: var(--muted); grid-row: 2; }
 .quick-nav span { grid-row: 1 / span 2; grid-column: 2; align-self: center; color: var(--brand-red); font-weight: 800; }
 .catalog { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(.75rem, 2.25vw, 1.4rem); margin-top: 1.4rem; }
+.catalog-group { min-width: 0; padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius); }
+.catalog-group h3 { margin-top: .75rem; }
+.catalog-group .catalog-image { width: 90px; }
+.catalog-list { margin: .8rem 0 0; padding: 0; list-style: none; }
+.catalog-list li { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .16rem .65rem; padding-block: .65rem; border-top: 1px solid var(--line); }
+.catalog-list li > :not(a) { grid-column: 1; }
+.catalog-list li > a { grid-column: 2; grid-row: 1 / 4; align-self: center; padding-inline: .58rem; }
+.catalog-list p { color: var(--muted); font-size: .87rem; }
+.commerce-actions { margin-top: 1rem; }
+.commerce-dialog { width: min(620px, calc(100% - 1.5rem)); max-height: calc(100% - 1.5rem); padding: 1.15rem; border: 1px solid var(--line); border-radius: var(--radius); color: var(--ink); }
+.commerce-dialog::backdrop { background: #0818429c; }
+.commerce-dialog h2 { font-size: clamp(1.45rem, 5vw, 2rem); }
+.commerce-heading { display: flex; position: sticky; top: 0; z-index: 1; background: white; gap: .75rem; align-items: center; justify-content: space-between; padding-bottom: .7rem; }
+.commerce-form, #commerce-screen { display: grid; gap: .7rem; }
+.commerce-form label { min-width: 0; display: grid; gap: .2rem; color: var(--ink); font-weight: 650; }
+.commerce-form :is(input, select) { width: 100%; min-width: 0; }
+.commerce-form .commerce-product { display: grid; grid-template-columns: minmax(0,1fr) 76px; align-items: center; gap: .5rem; }
+.commerce-form :is(fieldset, .commerce-total) { min-width: 0; padding: .85rem; border: 1px solid var(--line); border-radius: 8px; background: var(--brand-blue-light); }
+.commerce-form fieldset label { margin-block: .35rem; }
+.commerce-dialog output { display: block; padding: .65rem; background: var(--brand-blue-light); overflow-wrap: anywhere; }
 .product { display: grid; grid-template-columns: .95fr 1.05fr; align-items: center; gap: .55rem; padding: .65rem; background: var(--brand-blue-light); border: 1px solid var(--line); border-radius: var(--radius); }
 .product-image { aspect-ratio: 1; background: url("./assets/catalogo.webp") left center / 200% 100% no-repeat; border-radius: 9px; }
 .product-water { background-position: right center; }
